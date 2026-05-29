@@ -7,6 +7,7 @@ interface MarketData {
   price: number; priceMin: number | null; priceMax: number | null;
   avg30Price: number | null; bsr: number | null; rating: number | null;
   reviews: number | null; monthlySales: number | null; monthlyRevenue: number | null;
+  matchedTitle?: string; productUrl?: string; asin?: string;
 }
 
 interface ProductInfo {
@@ -186,18 +187,25 @@ export default function ProductPage() {
                   )}
 
                   {/* Marketplace Header */}
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                     <span style={{ fontSize: 24 }}>{m.flag}</span>
-                    <div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 800, fontSize: 15 }}>{m.name}</div>
                       <div style={{ fontSize: 11, color: "var(--text3)" }}>{m.currency}</div>
                     </div>
-                    <a href={(m as any).productUrl || `https://www.amazon.com/dp/${(m as any).asin}`}
+                    <a href={m.productUrl || `https://www.amazon.com/dp/${m.asin}`}
                       target="_blank" rel="noopener noreferrer"
-                      style={{ marginLeft: "auto", color: "var(--accent)", fontSize: 12, textDecoration: "none", display: "flex", alignItems: "center", gap: 4 }}>
+                      style={{ flexShrink: 0, color: "var(--accent)", fontSize: 12, textDecoration: "none", display: "flex", alignItems: "center", gap: 4 }}>
                       View <ExternalLink />
                     </a>
                   </div>
+                  {/* Matched product title */}
+                  {m.matchedTitle && (
+                    <div style={{ fontSize: 11, color: "var(--text3)", marginBottom: 14, lineHeight: 1.4,
+                      display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                      {m.matchedTitle}
+                    </div>
+                  )}
 
                   {/* Price */}
                   <div style={{ marginBottom: 16 }}>
