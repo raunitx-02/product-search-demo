@@ -18,6 +18,7 @@ interface Data {
   productInfo: ProductInfo | null;
   markets: MarketData[];
   alibabaUrl: string;
+  searchTerm?: string;
 }
 
 function ArrowLeft() {
@@ -72,7 +73,8 @@ export default function ProductPage() {
   useEffect(() => {
     if (!asin) return;
     setLoading(true);
-    fetch(`/api/product?asin=${asin}`)
+    const titleParam = titleFromQuery ? `&title=${encodeURIComponent(titleFromQuery)}` : "";
+    fetch(`/api/product?asin=${asin}${titleParam}`)
       .then(r => r.json())
       .then(d => { setData(d); setLoading(false); })
       .catch(() => setLoading(false));
@@ -190,7 +192,7 @@ export default function ProductPage() {
                       <div style={{ fontWeight: 800, fontSize: 15 }}>{m.name}</div>
                       <div style={{ fontSize: 11, color: "var(--text3)" }}>{m.currency}</div>
                     </div>
-                    <a href={`https://www.${m.name.toLowerCase().replace("amazon.", "amazon.").replace("amazon.com", "amazon.com")}/dp/${asin}`}
+                    <a href={(m as any).productUrl || `https://www.amazon.com/dp/${(m as any).asin}`}
                       target="_blank" rel="noopener noreferrer"
                       style={{ marginLeft: "auto", color: "var(--accent)", fontSize: 12, textDecoration: "none", display: "flex", alignItems: "center", gap: 4 }}>
                       View <ExternalLink />
